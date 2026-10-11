@@ -99,11 +99,12 @@ RUN rm -rf /etc/motd.d/* /etc/issue.d/* 2>/dev/null || true && \
 # Configure Orca Plymouth boot splash theme and bake it into bootc initramfs
 RUN cp -rn /usr/share/plymouth/themes/spinner/* /usr/share/plymouth/themes/orca/ 2>/dev/null || true && \
     plymouth-set-default-theme orca && \
+    export DRACUT_NO_XATTR=1 && \
     for kdir in /usr/lib/modules/*; do \
         if [ -d "$kdir" ] && [ -f "$kdir/vmlinuz" ]; then \
             kver=$(basename "$kdir"); \
             echo "Baking Orca bootsplash into initramfs for kernel $kver..."; \
-            dracut --force --reproducible "$kdir/initramfs.img" "$kver"; \
+            dracut --force --no-hostonly --kver "$kver" --reproducible --add ostree -f "$kdir/initramfs.img"; \
         fi \
     done
 
