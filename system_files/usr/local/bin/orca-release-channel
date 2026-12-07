@@ -5,7 +5,7 @@ set -euo pipefail
 
 CONFIG_DIR="/etc/orca"
 CONFIG_FILE="${CONFIG_DIR}/release-channel"
-DEFAULT_CHANNEL="0.3"
+DEFAULT_CHANNEL="0.4"
 
 # Ensure config directory exists
 if [ ! -d "$CONFIG_DIR" ]; then
@@ -30,15 +30,15 @@ if [ -z "$TARGET_INPUT" ]; then
     echo "Currently configured channel: [ $CURRENT_CHANNEL ]"
     echo ""
     echo "Stable Channels:"
-    echo "  • 0.3     (or v0.3)   -> Current stable line (v0.3.x)"
-    echo "  • 0.2     (or v0.2)   -> Previous maintenance line (v0.2.x)"
+    echo "  • 0.4     (or v0.4)   -> Current stable line (v0.4.x)"
+    echo "  • 0.3     (or v0.3)   -> Previous maintenance line (v0.3.x)"
     echo ""
     echo "Testing & Prerelease Channels:"
-    echo "  • 0.3-rc              -> Release candidates for 0.3 (e.g. v0.3.0-rc1)"
-    echo "  • 0.3-beta            -> Beta releases for 0.3"
+    echo "  • 0.4-rc              -> Release candidates for 0.4 (e.g. v0.4.0-rc1)"
+    echo "  • 0.4-beta            -> Beta releases for 0.4"
     echo "  • latest              -> Bleeding edge (nightly/continuous from main)"
     echo ""
-    read -p "Select release channel [0.3/0.3-rc/0.3-beta/0.2/latest]: " TARGET_INPUT
+    read -p "Select release channel [0.4/0.4-rc/0.4-beta/0.3/latest]: " TARGET_INPUT
 fi
 
 if [ -z "$TARGET_INPUT" ]; then
@@ -48,26 +48,11 @@ fi
 
 # Normalize channel
 case "$TARGET_INPUT" in
-    0.3|v0.3)
-        CLEAN_CHANNEL="0.3"
-        ;;
-    0.3-rc|v0.3-rc)
-        CLEAN_CHANNEL="0.3-rc"
-        ;;
-    0.3-beta|v0.3-beta)
-        CLEAN_CHANNEL="0.3-beta"
-        ;;
-    0.2|v0.2)
-        CLEAN_CHANNEL="0.2"
-        ;;
-    0.2-rc|v0.2-rc)
-        CLEAN_CHANNEL="0.2-rc"
-        ;;
-    0.1|v0.1)
-        CLEAN_CHANNEL="0.1"
-        ;;
     latest|dev|edge)
         CLEAN_CHANNEL="latest"
+        ;;
+    v[0-9]*.[0-9]*)
+        CLEAN_CHANNEL="${TARGET_INPUT#v}"
         ;;
     *)
         CLEAN_CHANNEL="$TARGET_INPUT"

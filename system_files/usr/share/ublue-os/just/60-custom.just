@@ -1,7 +1,7 @@
 # Orca OS Custom Management Recipes
 # Powering 'ujust orca-*' commands
 
-# Configure the active Orca OS release channel (e.g. '0.3', '0.2' or 'latest')
+# Configure the active Orca OS release channel (e.g. '0.4', '0.3' or 'latest')
 orca-release-channel channel="":
     #!/usr/bin/env bash
     orca-release-channel "{{channel}}"
@@ -84,6 +84,16 @@ orca-battery-limit threshold="":
 orca-nightlight action="toggle":
     #!/usr/bin/env bash
     orca-nightlight "{{action}}"
+
+# Toggle hardware-bound LUKS auto-unlock via TPM2 security chip
+orca-tpm2:
+    #!/usr/bin/env bash
+    if ujust --list 2>/dev/null | grep -q "toggle-tpm2"; then
+        ujust toggle-tpm2
+    else
+        echo "TPM2 auto-unlock is managed via systemd-cryptenroll (toggle-tpm2 recipe not found)."
+        exit 1
+    fi
 
 # Restart PipeWire and WirePlumber audio services in case of sound or microphone issues
 orca-fix-audio:

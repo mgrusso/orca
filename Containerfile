@@ -33,6 +33,15 @@ RUN (rpm-ostree install \
         slurp \
         swappy \
         wf-recorder \
+        wdisplays \
+        blueman \
+        btop \
+        ripgrep \
+        fd-find \
+        fzf \
+        zoxide \
+        bat \
+        eza \
         papirus-icon-theme \
         adw-gtk3-theme \
         rsms-inter-fonts \
@@ -59,6 +68,15 @@ RUN (rpm-ostree install \
         slurp \
         swappy \
         wf-recorder \
+        wdisplays \
+        blueman \
+        btop \
+        ripgrep \
+        fd-find \
+        fzf \
+        zoxide \
+        bat \
+        eza \
         papirus-icon-theme \
         adw-gtk3-theme \
         rsms-inter-fonts \
@@ -66,7 +84,7 @@ RUN (rpm-ostree install \
      dnf5 clean all)
 
 # Install Satty screenshot annotation tool from official GitHub release
-RUN curl -sL https://github.com/Satty-org/Satty/releases/download/v0.22.0/satty-x86_64-unknown-linux-gnu.tar.gz | \
+RUN curl -sL https://github.com/Satty-org/Satty/releases/download/v0.23.0/satty-x86_64-unknown-linux-gnu.tar.gz | \
     tar -xz -C /tmp/ && \
     install -m 755 /tmp/satty /usr/bin/satty && \
     install -m 644 /tmp/satty.desktop /usr/share/applications/satty.desktop && \

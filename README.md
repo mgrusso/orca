@@ -33,7 +33,7 @@ Bootable installation images (`.iso`) are hosted on high-speed S3 storage and li
    * **Ventoy** (Copy the `.iso` file directly onto your Ventoy USB drive)
    * Command line (`dd`):
      ```bash
-     sudo dd if=orca-v0.3.0-x86_64.iso of=/dev/sdX bs=4M status=progress oflag=sync
+     sudo dd if=orca-v0.4.0-x86_64.iso of=/dev/sdX bs=4M status=progress oflag=sync
      ```
 3. Insert the USB drive into your computer, boot from USB (typically via `F12`, `F11`, or `Del` at startup), and follow the Anaconda installer to install Orca OS.
 
@@ -48,8 +48,8 @@ Bootable installation images (`.iso`) are hosted on high-speed S3 storage and li
 If you already run a bootc- or rpm-ostree-based system (Fedora Silverblue, Kinoite, Aurora, or Bluefin), you can switch to Orca with a single command:
 
 ```bash
-# Rebase to Orca OS (Stable 0.3 Channel)
-sudo rpm-ostree rebase ostree-unverified-registry:ghcr.io/mgrusso/orca:v0.3
+# Rebase to Orca OS (Stable 0.4 Channel)
+sudo rpm-ostree rebase ostree-unverified-registry:ghcr.io/mgrusso/orca:v0.4
 
 # Reboot into Orca OS
 sudo systemctl reboot
@@ -72,12 +72,13 @@ Orca ships with dedicated CLI commands for hassle-free maintenance:
 • ujust orca-pin             - Pin/protect deployment from updates
 • ujust orca-theme           - Switch between Catppuccin Mocha & Latte
 • ujust orca-wallpaper-sync  - Sync wallpaper & Niri focus ring color
-• ujust orca-release-channel - Switch release channel (0.3, 0.2, latest)
+• ujust orca-release-channel - Switch release channel (0.4, 0.3, latest)
 • ujust orca-apps            - Install curated Flatpak bundles (dev, social, office, gaming)
 • ujust orca-gaming          - Install complete Linux gaming stack (Steam, Heroic, MangoHud)
 • ujust orca-dev-box         - Launch isolated Distrobox dev container (elixir, fedora, arch, rust)
 • ujust orca-battery-limit   - Set laptop battery charge limit (e.g. 80%)
 • ujust orca-nightlight      - Toggle Wayland night light / blue light filter
+• ujust orca-tpm2            - Toggle TPM2 hardware-bound LUKS auto-unlock
 • ujust orca-clean           - Reset desktop settings to factory defaults
 • Super + Space              - Noctalia Application Launcher
 • Super + V                  - Wayland Clipboard Manager (cliphist)
@@ -94,10 +95,10 @@ Orca uses release channels to balance rock-solid stability with rapid feature de
 
 | Channel | Image Tag | Purpose |
 | :--- | :--- | :--- |
-| **`0.3`** (Default) | `ghcr.io/mgrusso/orca:v0.3` | Current stable release branch. Receives tested point releases. |
-| **`0.3-rc`** | `ghcr.io/mgrusso/orca:v0.3-rc` | Release Candidate builds for testing upcoming point releases. |
-| **`0.3-beta`** | `ghcr.io/mgrusso/orca:v0.3-beta` | Beta prerelease builds. |
-| **`0.2`** | `ghcr.io/mgrusso/orca:v0.2` | Previous maintenance line. |
+| **`0.4`** (Default) | `ghcr.io/mgrusso/orca:v0.4` | Current stable release branch. Receives tested point releases. |
+| **`0.4-rc`** | `ghcr.io/mgrusso/orca:v0.4-rc` | Release Candidate builds for testing upcoming point releases. |
+| **`0.4-beta`** | `ghcr.io/mgrusso/orca:v0.4-beta` | Beta prerelease builds. |
+| **`0.3`** | `ghcr.io/mgrusso/orca:v0.3` | Previous maintenance line. |
 | **`latest`** | `ghcr.io/mgrusso/orca:latest` | Bleeding edge development built automatically on every push to `main`. |
 
 To inspect or switch your release channel:

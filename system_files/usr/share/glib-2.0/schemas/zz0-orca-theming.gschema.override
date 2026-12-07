@@ -9,3 +9,6 @@ monospace-font-name='JetBrains Mono 10'
 [org.gnome.desktop.wm.preferences]
 button-layout='appmenu:close'
 theme='adw-gtk3-dark'
+
+[org.gnome.login-screen]
+logo='/usr/share/plymouth/themes/orca/watermark.png'

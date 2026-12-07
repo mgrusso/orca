@@ -4,7 +4,7 @@ set -euo pipefail
 # Orca OS - Synchronous Full System Updater
 
 CONFIG_FILE="/etc/orca/release-channel"
-DEFAULT_CHANNEL="0.3"
+DEFAULT_CHANNEL="0.4"
 
 CHANNEL="$DEFAULT_CHANNEL"
 if [ -f "$CONFIG_FILE" ]; then
@@ -16,26 +16,11 @@ case "$CHANNEL" in
     latest|dev|edge)
         TARGET_TAG="latest"
         ;;
-    0.1|v0.1)
-        TARGET_TAG="v0.1"
+    [0-9]*.[0-9]*)
+        TARGET_TAG="v${CHANNEL}"
         ;;
-    0.2|v0.2)
-        TARGET_TAG="v0.2"
-        ;;
-    0.2-rc|v0.2-rc)
-        TARGET_TAG="v0.2-rc"
-        ;;
-    0.2-beta|v0.2-beta)
-        TARGET_TAG="v0.2-beta"
-        ;;
-    0.3|v0.3)
-        TARGET_TAG="v0.3"
-        ;;
-    0.3-rc|v0.3-rc)
-        TARGET_TAG="v0.3-rc"
-        ;;
-    0.3-beta|v0.3-beta)
-        TARGET_TAG="v0.3-beta"
+    v[0-9]*.[0-9]*)
+        TARGET_TAG="$CHANNEL"
         ;;
     *)
         TARGET_TAG="$CHANNEL"

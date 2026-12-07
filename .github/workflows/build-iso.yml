@@ -4,13 +4,15 @@ on:
   workflow_dispatch:
     inputs:
       image_tag:
-        description: 'Image tag to package into the ISO (e.g. v0.3, v0.3.0, latest)'
+        description: 'Image tag to package into the ISO (e.g. v0.4, v0.4.0, latest)'
         required: true
-        default: 'v0.3'
+        default: 'v0.4'
       existing_run_id:
         description: 'Optional: Use existing artifact from this run ID instead of rebuilding from scratch'
         required: false
         default: ''
+  schedule:
+    - cron: '0 4 1 * *' # Monthly :latest ISO build (prevents workflow auto-disable)
 
 env:
   IMAGE_NAME: "orca"
@@ -36,6 +38,7 @@ jobs:
         run: |
           echo "IMAGE_REGISTRY=${IMAGE_REGISTRY,,}" >> $GITHUB_ENV
           echo "IMAGE_NAME=${IMAGE_NAME,,}" >> $GITHUB_ENV
+          echo "IMAGE_TAG=${{ inputs.image_tag || 'latest' }}" >> $GITHUB_ENV
 
       - name: Log in to GHCR
         if: inputs.existing_run_id == ''
@@ -75,9 +78,9 @@ jobs:
           mkdir -p output
           if [ -n "${{ inputs.existing_run_id }}" ]; then
             echo "📥 Downloading existing ISO artifact from run ${{ inputs.existing_run_id }}..."
-            gh run download "${{ inputs.existing_run_id }}" -n "orca-${{ inputs.image_tag }}-installer" --dir output/
+            gh run download "${{ inputs.existing_run_id }}" -n "orca-${IMAGE_TAG}-installer" --dir output/
           else
-            FULL_IMAGE="${IMAGE_REGISTRY}/${IMAGE_NAME}:${{ inputs.image_tag }}"
+            FULL_IMAGE="${IMAGE_REGISTRY}/${IMAGE_NAME}:${IMAGE_TAG}"
             echo "Building bootable ISO for: $FULL_IMAGE"
 
             echo "Pulling image into local container storage..."
@@ -109,7 +112,7 @@ jobs:
             exit 1
           fi
 
-          TARGET_ISO="orca-${{ inputs.image_tag }}-x86_64.iso"
+          TARGET_ISO="orca-${IMAGE_TAG}-x86_64.iso"
           if [ "$ISO_SRC" != "./$TARGET_ISO" ]; then
             mv -v "$ISO_SRC" "./$TARGET_ISO"
           fi
