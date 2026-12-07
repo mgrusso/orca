@@ -106,6 +106,7 @@ ARG ORCA_VERSION="devel"
 RUN echo "${ORCA_VERSION}" > /etc/orca-release && \
     chmod 644 /etc/orca-release && \
     sed -i -e 's/^NAME=.*/NAME="Orca"/' \
+           -e 's/^ID=.*/ID=fedora/' \
            -e "s/^PRETTY_NAME=.*/PRETTY_NAME=\"Orca (${ORCA_VERSION})\"/" \
            /usr/lib/os-release
 
