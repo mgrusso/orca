@@ -170,11 +170,23 @@ jobs:
             export AWS_DEFAULT_REGION="us-east-1"
           fi
 
-          # Enable path-style addressing for custom S3 endpoints
+          # Enable path-style addressing and conservative multipart concurrency for custom S3 endpoints
           aws configure set default.s3.addressing_style path
+          aws configure set default.s3.max_concurrent_requests 4
+          aws configure set default.s3.multipart_chunksize 32MB
 
           echo "🚀 Uploading $TARGET_ISO to s3://${BUCKET_PATH}/${TARGET_ISO} (Endpoint: $ENDPOINT, Region: $AWS_DEFAULT_REGION, Path-Style: enabled)..."
-          aws s3 cp "$TARGET_ISO" "s3://${BUCKET_PATH}/${TARGET_ISO}" --endpoint-url "$ENDPOINT"
+          for attempt in 1 2 3; do
+            if aws s3 cp "$TARGET_ISO" "s3://${BUCKET_PATH}/${TARGET_ISO}" --endpoint-url "$ENDPOINT"; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "❌ S3 upload failed after 3 attempts."
+              exit 1
+            fi
+            echo "⚠️ S3 upload attempt $attempt failed, retrying in 10s..."
+            sleep 10
+          done
 
           echo "🚀 Uploading $CHECKSUM_FILE to s3://${BUCKET_PATH}/${CHECKSUM_FILE} (Endpoint: $ENDPOINT)..."
           aws s3 cp "$CHECKSUM_FILE" "s3://${BUCKET_PATH}/${CHECKSUM_FILE}" --endpoint-url "$ENDPOINT"
