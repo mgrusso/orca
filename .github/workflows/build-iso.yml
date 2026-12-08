@@ -86,13 +86,10 @@ jobs:
             echo "Pulling image into local container storage..."
             sudo podman pull "$FULL_IMAGE"
 
-            sudo podman run \
+            sudo docker run \
               --rm \
               --privileged \
-              --pull=newer \
-              --security-opt label=type:unconfined_t \
-              --security-opt apparmor=unconfined \
-              --security-opt seccomp=unconfined \
+              --pull=always \
               -v /var/lib/containers/storage:/var/lib/containers/storage \
               -v "$PWD/config.toml:/config.toml:ro" \
               -v "$PWD/output:/output" \
