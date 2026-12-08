@@ -20,7 +20,7 @@ env:
 
 jobs:
   build-iso:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
       packages: read
@@ -86,16 +86,11 @@ jobs:
             echo "Pulling image into local container storage..."
             sudo podman pull "$FULL_IMAGE"
 
-            # Allow unprivileged user namespaces on Ubuntu 24.04+ runners for osbuild/bwrap
-            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
-
             sudo podman run \
               --rm \
               --privileged \
               --pull=newer \
-              --security-opt label=disable \
-              --security-opt apparmor=unconfined \
-              --security-opt seccomp=unconfined \
+              --security-opt label=type:unconfined_t \
               -v /var/lib/containers/storage:/var/lib/containers/storage \
               -v "$PWD/config.toml:/config.toml:ro" \
               -v "$PWD/output:/output" \
