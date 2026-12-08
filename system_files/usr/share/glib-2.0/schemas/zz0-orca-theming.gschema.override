@@ -11,4 +11,4 @@ button-layout='appmenu:close'
 theme='adw-gtk3-dark'
 
 [org.gnome.login-screen]
-logo='/usr/share/plymouth/themes/orca/watermark.png'
+logo='/usr/share/pixmaps/orca-gdm-logo.png'
