@@ -94,7 +94,7 @@ jobs:
               -v /var/lib/containers/storage:/var/lib/containers/storage \
               -v "$PWD/config.toml:/config.toml:ro" \
               -v "$PWD/output:/output" \
-              quay.io/centos-bootc/bootc-image-builder:latest \
+              ghcr.io/osbuild/bootc-image-builder:latest \
               --type anaconda-iso \
               --rootfs btrfs \
               --config /config.toml \
